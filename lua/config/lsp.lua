@@ -1,4 +1,4 @@
-require("plugins/fzf")
+require("module/fzf")
 local fzf = require("fzf-lua")
 
 local M = {}

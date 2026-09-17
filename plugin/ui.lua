@@ -46,6 +46,11 @@ local statusline_theme = {
   },
 }
 
+vim.api.nvim_set_hl(0, "StatusLineFileNameNormal", { bg = colors.bg1, fg = colors.fg1, bold = true })
+vim.api.nvim_set_hl(0, "StatusLineFileNameReadOnly", { bg = colors.bg1, fg = colors.green, bold = true })
+vim.api.nvim_set_hl(0, "StatusLineFileNameModified", { bg = colors.bg1, fg = colors.red, bold = true })
+
+
 local function fugitive_branch()
   local icon = '' -- e0a0
   return icon .. ' ' .. vim.fn.FugitiveHead()
@@ -53,6 +58,33 @@ end
 
 local function window_nr()
   return vim.fn.winnr()
+end
+
+local function status_color()
+  if vim.bo.modified then
+    return "%#StatusLineFileNameModified#"
+  elseif not vim.bo.modifiable then
+    return "%#StatusLineFileNameReadOnly#"
+  else
+    return "%#StatusLineFileNameNormal#"
+  end
+end
+
+local function pretty_path()
+  local path = vim.fn.expand("%:p")
+  local cwd = vim.uv.cwd()
+  if path:find(cwd, 1, true) == 1 then
+    path = path:sub(#cwd + 2)
+  end
+  if path == "" then
+    return ""
+  end
+  local parts = vim.split(path, "[\\/]")
+  if #parts > 4 then
+    parts = { parts[1], "…", parts[#parts-1], parts[#parts] }
+  end
+  parts[#parts] = status_color() .. parts[#parts]
+  return table.concat(parts, "/")
 end
 
 local base_a = {
@@ -96,7 +128,7 @@ local simple = {
       end
     },
   },
-  filetypes = { 'alpha', 'fugitive', 'netrw', 'terminal' }
+  filetypes = { 'alpha', 'terminal' }
 }
 
 local statusline_config = {
@@ -110,35 +142,37 @@ local statusline_config = {
         separator = '',
       },
       {
-        function() return vim.fn.winnr() end,
+        window_nr,
         padding = { left = 0, right = 1 },
       },
     },
+    lualine_b = {
+      'branch',
+    },
     lualine_c = {
-      {
-        'filename',
-        file_status = false,
-        color = function()
-          if vim.bo.modified then
-            return { fg = colors.red }
-          elseif not vim.bo.modifiable then
-            return { fg = colors.green }
-          end
-        end
-      },
+      pretty_path,
     },
     lualine_x = {
+      'diagnostics',
+      {
+        'diff',
+        source = function()
+          local gitsigns = vim.b.gitsigns_status_dict
+          if gitsigns then
+            return {
+              added = gitsigns.added,
+              modified = gitsigns.changed,
+              removed = gitsigns.removed,
+            }
+          end
+        end,
+      },
       {
         'filetype',
+        icon_only= true,
         separator = '|'
       },
-      {
-        'encoding',
-        separator = '|'
-      },
-      {
-        'fileformat'
-      },
+      'fileformat',
     },
     lualine_y = {
       {
@@ -146,18 +180,14 @@ local statusline_config = {
         icons_enabled = false,
         padding = 1,
       },
-      {
-        'progress',
-      },
+      'progress',
     },
     lualine_z = {},
   },
   inactive_sections = {
     lualine_a = base_a,
     lualine_c = {
-      {
-        'filetype',
-      },
+      'filetype',
       {
         'filename',
         file_status = false,
@@ -172,7 +202,7 @@ local statusline_config = {
     },
     lualine_x = { 'progress' },
   },
-  extensions = { help, simple },
+  extensions = { "fzf", "neo-tree", "fugitive", help, simple },
 }
 
 gruvbox.setup()

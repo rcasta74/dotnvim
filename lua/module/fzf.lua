@@ -2,9 +2,7 @@ vim.pack.add({
   vim.g.local_plugin .. "fzf-lua",
 })
 
---require('fzf-lua').setup({'fzf-vim'})
-
-require("fzf-lua").setup({
+require("fzf-lua").setup({ "border-fused" }, {
   winopts = {
     height = 0.85,
     width = 0.85,

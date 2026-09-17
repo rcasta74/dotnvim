@@ -46,8 +46,6 @@ map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
 map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
 map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
 map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
-map("n", "]i", diagnostic_goto(true, "INFO"), { desc = "Next Info" })
-map("n", "[i", diagnostic_goto(false, "INFO"), { desc = "Prev Info" })
 
 -- windows
 map("n", "<leader>-", "<C-W>s", { desc = "Split Window Below", remap = true })
@@ -64,5 +62,5 @@ map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
 -- Explorer toggle
-map('n', '<F3>', '<Cmd>Lexplore!<CR>')
+map('n', '<F3>', '<cmd>Neotree right reveal toggle<cr>', { desc = "Toggle Explorer" })
 
