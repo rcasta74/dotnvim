@@ -6,20 +6,28 @@ vim.pack.add({
 
 local sonarlint_base_path = vim.fn.stdpath('data') .. '/lsp/sonarlint-ls'
 
+local command = {
+    'java',
+    '-Dsonarlint.telemetry.disabled=true',
+    '-jar',
+    sonarlint_base_path .. '/server/sonarlint-ls.jar',
+    '-stdio',
+}
+
+local analyzers = vim.list_extend(
+    { '-analyzers' },
+    vim.fn.glob(sonarlint_base_path .. '/analyzers/sonar*.jar', true, true)
+)
+
+if #analyzers > 1 then
+    vim.list_extend(command, analyzers)
+end
+
 require('sonarqube').setup({
     lsp = {
-        cmd = { 
-            'java',
-            '-Dsonarlint.telemetry.disabled=true',
-            '-jar',
-            sonarlint_base_path .. '/server/sonarlint-ls.jar',
-            '-stdio',
-            '-analyzers',
-            sonarlint_base_path .. '/analyzers/sonarjava.jar',
-            sonarlint_base_path .. '/analyzers/sonarjavasymbolicexecution.jar',
-        },
-        -- capabilities = require("cmp_nvim_lsp").default_capabilities(),
-        -- log_level = "OFF",
+        cmd = command,
+        capabilities = require("blink.cmp").get_lsp_capabilities(),
+        log_level = "OFF",
         -- handlers = {
         --     -- Custom handler to show rule description
         --     -- The `res` argument contains various keys containing html that can be rendered in your favourite neovim html plugin 
@@ -32,7 +40,7 @@ require('sonarqube').setup({
         --     end,
         -- },
     },
-    -- rules = { enabled = true },
+    rules = { enabled = true },
     java = { enabled = true, await_jdtls = true },
     csharp = { enabled = false },
     go = { enabled = false },
