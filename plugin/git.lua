@@ -1,6 +1,6 @@
 vim.pack.add({
-  vim.g.local_plugin .. "vim-fugitive",
-  vim.g.local_plugin .. "gitsigns.nvim",
+  { src = vim.g.local_plugin .. "vim-fugitive", version = "local" },
+  { src = vim.g.local_plugin .. "gitsigns.nvim", version = "local" },
 })
 
 require('gitsigns').setup({

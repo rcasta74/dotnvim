@@ -1,5 +1,5 @@
 vim.pack.add({
-  vim.g.local_plugin .. "fzf-lua",
+  { src = vim.g.local_plugin .. "fzf-lua", version = "local" },
 })
 
 require("fzf-lua").setup({ "border-fused" }, {

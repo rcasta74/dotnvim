@@ -1,3 +1,3 @@
 vim.pack.add({
-  vim.g.local_plugin .. "which-key.nvim"
+  { src = vim.g.local_plugin .. "which-key.nvim", version = "local" },
 })

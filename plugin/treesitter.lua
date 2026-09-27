@@ -1,6 +1,6 @@
 vim.pack.add({
-  vim.g.local_plugin .. "nvim-treesitter",
-  vim.g.local_plugin .. "nvim-treesitter-textobjects",
+  { src = vim.g.local_plugin .. "nvim-treesitter", version = "local" },
+  { src = vim.g.local_plugin .. "nvim-treesitter-textobjects", version = "local" },
 })
 
 local function last_path_component(url)

@@ -1,7 +1,7 @@
 vim.pack.add({
-  vim.g.local_plugin .. "nui.nvim",
-  vim.g.local_plugin .. "plenary.nvim",
-  vim.g.local_plugin .. "neo-tree.nvim",
+  { src = vim.g.local_plugin .. "nui.nvim", version = "local" },
+  { src = vim.g.local_plugin .. "plenary.nvim", version = "local" },
+  { src = vim.g.local_plugin .. "neo-tree.nvim", version = "local" },
 })
 
 require("neo-tree").setup({

@@ -1,7 +1,7 @@
 vim.pack.add({
-  vim.g.local_plugin .. "nui.nvim",
-  vim.g.local_plugin .. "nvim-notify",
-  vim.g.local_plugin .. "noice.nvim",
+  { src = vim.g.local_plugin .. "nui.nvim", version = "local" },
+  { src = vim.g.local_plugin .. "nvim-notify", version = "local" },
+  { src = vim.g.local_plugin .. "noice.nvim", version = "local" },
 })
 
 require("noice").setup({

@@ -1,5 +1,5 @@
 vim.pack.add({
-  vim.g.local_plugin .. "alpha-nvim"
+  { src = vim.g.local_plugin .. "alpha-nvim", version = "local" },
 })
 
 local startify = require("alpha.themes.startify")

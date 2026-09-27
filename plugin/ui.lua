@@ -1,6 +1,6 @@
 vim.pack.add({
-  vim.g.local_plugin .. "gruvbox.nvim",
-  vim.g.local_plugin .. "lualine.nvim",
+  { src = vim.g.local_plugin .. "gruvbox.nvim", version = "local" },
+  { src = vim.g.local_plugin .. "lualine.nvim", version = "local" },
 })
 
 local gruvbox = require("gruvbox")
@@ -63,7 +63,7 @@ end
 local function status_color()
   if vim.bo.modified then
     return "%#StatusLineFileNameModified#"
-  elseif not vim.bo.modifiable then
+  elseif not vim.bo.modifiable or vim.bo.readonly then
     return "%#StatusLineFileNameReadOnly#"
   else
     return "%#StatusLineFileNameNormal#"

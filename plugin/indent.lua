@@ -1,5 +1,5 @@
 vim.pack.add({
-  vim.g.local_plugin .. "indent-blankline.nvim"
+  { src = vim.g.local_plugin .. "indent-blankline.nvim", version = "local" },
 })
 
 require("ibl").setup({

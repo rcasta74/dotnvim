@@ -4,15 +4,16 @@ local servers = {
   --"lua_ls",
   --"rust_analyzer",
   "jdtls",
-  -- "sonarlint-ls",
+  "sonarqube",
 }
 
 for _, server in ipairs(servers) do
   vim.lsp.config(server, {
-    on_attach = lsp.on_attach,
+    flags = { debounce_text_changes = 2000 },
+    -- on_attach = lsp.on_attach,
   })
 
-  --vim.lsp.set_log_level("trace")
+  vim.lsp.log.set_level("trace")
   vim.lsp.enable(server)
 end
 
