@@ -1,6 +1,7 @@
 vim.pack.add({
   { src = vim.g.local_plugin .. "gruvbox.nvim", version = "local" },
   { src = vim.g.local_plugin .. "lualine.nvim", version = "local" },
+  { src = vim.g.local_plugin .. "nvim-web-devicons", version = "local" },
 })
 
 local gruvbox = require("gruvbox")

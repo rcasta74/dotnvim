@@ -33,5 +33,6 @@ require("nvim-treesitter").install({
   "bash",
   "markdown",
   "markdown_inline",
-  -- "java",
+  "java",
+  "javadoc",
 })

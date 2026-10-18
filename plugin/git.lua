@@ -1,7 +1,9 @@
 vim.pack.add({
-  { src = vim.g.local_plugin .. "vim-fugitive", version = "local" },
+  { src = vim.g.local_plugin .. "neogit", version = "local" },
   { src = vim.g.local_plugin .. "gitsigns.nvim", version = "local" },
 })
+
+vim.keymap.set("n", "<leader>gg", require('neogit').open, { desc = "Open Neogit UI" })
 
 require('gitsigns').setup({
   on_attach = function(bufnr)
