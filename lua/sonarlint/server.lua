@@ -2,7 +2,7 @@ local M = {
   commands = {},
   filetypes = { "java" },
   handlers = {},
-  root_files = { ".git" },
+  root_files = { ".git", "pom.xml", },
   settings = {},
   init_options = {
     productKey = "sonarqube",
@@ -62,5 +62,13 @@ end
 --   return nil
 -- end
 --
+
+local java = require("sonarlint.java")
+
+M.handlers["sonarlint/getJavaConfig"] = function(_, request, _, _)
+    return java.get_java_config({await_jdtls = true}, request)
+end
+
+java.register_jdtls_callback()
 
 return M
