@@ -3,14 +3,23 @@ local opts = {
     silent = true,       -- do not show message
 }
 local map = vim.keymap.set
+local unmap = vim.keymap.del
 
--- Window navigation
+-- remove default lsp mappings
+unmap("n", "gra")
+unmap("n", "gri")
+unmap("n", "grn")
+unmap("n", "grr")
+unmap("n", "grt")
+unmap("n", "grx")
+
+-- window navigation
 map("n", "<C-Left>",  "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-Down>",  "<C-w>j", { desc = "Go to Lower Window", remap = true })
 map("n", "<C-Up>",    "<C-w>k", { desc = "Go to Upper Window", remap = true })
 map("n", "<C-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 
--- Move Lines
+-- move Lines
 map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
 map("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
 map("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move Down" })
@@ -61,6 +70,6 @@ map("n", "<leader><tab>]", "<cmd>tabnext<cr>", { desc = "Next Tab" })
 map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
--- Explorer toggle
+-- explorer toggle
 map('n', '<F3>', '<cmd>Neotree right reveal toggle<cr>', { desc = "Toggle Explorer" })
 

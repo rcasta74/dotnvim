@@ -26,12 +26,12 @@ vim.keymap.set("n", "<Tab>", [[/|\zs\S\{-}|<CR>]], opts)
 vim.keymap.set("n", "<S-Tab>", [[?|\zs\S\{-}|<CR>]], opts)
 
 -- Navigate command references
-vim.keymap.set("n", "<C-Down>", [[/\`\zs\S\{-}\`<CR>]], opts)
-vim.keymap.set("n", "<C-Up>", [[?\`\zs\S\{-}\`<CR>]], opts)
+vim.keymap.set("n", "<A-Down>", [[/\`\zs\S\{-}\`<CR>]], opts)
+vim.keymap.set("n", "<A-Up>", [[?\`\zs\S\{-}\`<CR>]], opts)
 
 -- Navigate option references
-vim.keymap.set("n", "<C-Right>", [[/\'\zs\S\{-}\'<CR>]], opts)
-vim.keymap.set("n", "<C-Left>", [[?\'\zs\S\{-}\'<CR>]], opts)
+vim.keymap.set("n", "<A-Right>", [[/\'\zs\S\{-}\'<CR>]], opts)
+vim.keymap.set("n", "<A-Left>", [[?\'\zs\S\{-}\'<CR>]], opts)
 
 -- Go to tag, command, or option help
 vim.keymap.set("n", "<CR>", "<C-]>", opts)
