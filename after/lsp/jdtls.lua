@@ -48,5 +48,4 @@ return {
   init_options = {
     bundles = bundles
   },
-  on_attach = require("config.lsp").on_attach,
 }

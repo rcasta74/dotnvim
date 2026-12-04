@@ -13,7 +13,7 @@ for _, server in ipairs(servers) do
     -- on_attach = lsp.on_attach,
   })
 
-  vim.lsp.log.set_level("trace")
+  -- vim.lsp.log.set_level("trace")
   vim.lsp.enable(server)
 end
 
