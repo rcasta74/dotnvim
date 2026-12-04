@@ -1,5 +1,19 @@
 local opt = vim.opt
 
+_G.title = function()
+  local cwd = vim.fn.getcwd()
+  local base_cwd = vim.fn.fnamemodify(cwd, ":t")
+  local result = vim.fn.systemlist({
+    "git", "-C", cwd, "branch", "--show-current",
+  })
+
+  if vim.v.shell_error ~= 0 or not result[1] or result[1] == "" then
+    return base_cwd
+  end
+
+  return base_cwd .. " | " .. result[1]
+end
+
 -- opt.autowrite = true -- Enable auto write
 opt.backup = true
 opt.backupdir = vim.fn.stdpath('state') .. '/backup'
@@ -68,6 +82,8 @@ opt.splitright = true -- Put new windows right of current
 opt.tabstop = 4 -- Number of spaces tabs count for
 opt.termguicolors = true -- True color support
 -- opt.timeoutlen = vim.g.vscode and 1000 or 300 -- Lower than default (1000) to quickly trigger which-key
+opt.title = true
+opt.titlestring = "%{v:lua.title()}"
 opt.undodir = vim.fn.stdpath('state') .. '/undo'
 opt.undofile = true
 -- opt.undolevels = 10000
